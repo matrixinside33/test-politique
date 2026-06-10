@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="fr" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quel est votre profil politique ? — Test scientifique</title>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  SEO de base                              -->
+<!-- ══════════════════════════════════════════ -->
+<meta name="description" content="Découvrez votre profil politique en 30 questions : gauche, droite, libertarien, centriste… Un diagnostic basé sur les recherches en sciences politiques.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="DG Conseil 33">
+<link rel="canonical" href="https://dgconseil33.github.io/test-politique/">
+
+<!-- ══════════════════════════════════════════ -->
+<!--  Open Graph — Facebook / LinkedIn         -->
+<!-- ══════════════════════════════════════════ -->
+<meta property="og:type"               content="website">
+<meta property="og:site_name"          content="DG Conseil 33">
+<meta property="og:locale"             content="fr_FR">
+<meta property="og:title"              content="À quel point êtes-vous de droite ? Faites le test !">
+<meta property="og:description"        content="30 questions pour cartographier votre profil politique sur 3 axes : économique, autorité/liberté, culturel. Résultat visuel instantané. Basé sur les sciences politiques.">
+<meta property="og:url"                content="https://dgconseil33.github.io/test-politique/">
+<meta property="og:image"              content="https://dgconseil33.github.io/test-politique/preview.png">
+<meta property="og:image:secure_url"   content="https://dgconseil33.github.io/test-politique/preview.png">
+<meta property="og:image:type"         content="image/png">
+<meta property="og:image:width"        content="1200">
+<meta property="og:image:height"       content="630">
+<meta property="og:image:alt"          content="Test politique scientifique — triangle gauche / droite / libertarien">
+
+<!-- ══════════════════════════════════════════ -->
+<!--  Open Graph — App ID Facebook (optionnel) -->
+<!--  Remplacer par votre vrai App ID si dispo -->
+<!-- ══════════════════════════════════════════ -->
+<!-- <meta property="fb:app_id" content="VOTRE_APP_ID_ICI"> -->
+
+<!-- ══════════════════════════════════════════ -->
+<!--  Twitter / X Card                         -->
+<!-- ══════════════════════════════════════════ -->
+<meta name="twitter:card"              content="summary_large_image">
+<meta name="twitter:title"             content="À quel point êtes-vous de droite ? Faites le test !">
+<meta name="twitter:description"       content="30 questions pour connaître votre profil politique : gauche, droite, libertarien, centriste. Résultat visuel instantané.">
+<meta name="twitter:image"             content="https://dgconseil33.github.io/test-politique/preview.png">
+<meta name="twitter:image:alt"         content="Test politique scientifique — triangle politique">
+
+<!-- ══════════════════════════════════════════ -->
+<!--  Favicon                                  -->
+<!-- ══════════════════════════════════════════ -->
+<link rel="icon" type="image/png" href="https://dgconseil33.github.io/test-politique/favicon.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --gauche: #4a7c9e;
+    --droite: #c47a3a;
+    --libert: #3a9e6e;
+    --centre: #8e7cb5;
+    --bg: #0f0f12;
+    --surface: #1a1a20;
+    --border: #2e2e3a;
+    --text: #e8e6f0;
+    --muted: #8884a0;
+    --accent: #d4af70;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── ÉCRAN INTRO ── */
+  #screen-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+    text-align: center;
+    background: radial-gradient(ellipse at top, #1c1a2e 0%, #0f0f12 60%);
+  }
+
+  .intro-badge {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.3rem 0.9rem;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    opacity: 0.85;
+  }
+
+  #screen-intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+    background: linear-gradient(135deg, #e8e6f0, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .intro-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+  }
+
+  .methodology-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    text-align: left;
+  }
+
+  .methodology-block h3 {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.7rem;
+  }
+
+  .methodology-block p {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #b8922a);
+    color: #0f0f12;
+    border: none;
+    padding: 1rem 2.8rem;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(212,175,112,0.25);
+  }
+
+  /* ── ÉCRAN QUESTION ── */
+  #screen-question {
+    display: none;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    background: var(--bg);
+  }
+
+  .q-header {
+    max-width: 720px;
+    margin: 0 auto 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .q-counter {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  .progress-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    flex: 1;
+    margin: 0 1.2rem;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  .q-category-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    opacity: 0.8;
+  }
+
+  .q-card {
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+  }
+
+  .q-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.15rem, 3vw, 1.5rem);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2.2rem;
+    line-height: 1.4;
+  }
+
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.73rem;
+    color: var(--muted);
+  }
+
+  .scale-buttons {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .scale-btn {
+    flex: 1;
+    min-width: 52px;
+    max-width: 80px;
+    padding: 1rem 0.3rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .scale-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(212,175,112,0.06);
+  }
+
+  .scale-btn.selected {
+    background: var(--accent);
+    color: #0f0f12;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+  .scale-btn-label {
+    display: block;
+    font-size: 0.62rem;
+    margin-top: 0.3rem;
+    opacity: 0.75;
+    line-height: 1.2;
+  }
+
+  .q-nav {
+    max-width: 720px;
+    margin: 1.5rem auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.7rem 1.6rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    transition: all 0.15s;
+  }
+
+  .btn-secondary:hover { border-color: var(--muted); color: var(--text); }
+
+  /* ── ÉCRAN RÉSULTAT ── */
+  #screen-result {
+    display: none;
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+    background: radial-gradient(ellipse at top, #1c1a2e 0%, #0f0f12 60%);
+  }
+
+  .result-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .result-title-block {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .result-title-block .badge {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .result-title-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    color: var(--text);
+  }
+
+  .result-profile-name {
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    font-weight: 700;
+    margin-top: 0.4rem;
+  }
+
+  /* Triangle SVG */
+  .triangle-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+
+  .triangle-wrapper svg {
+    max-width: 520px;
+    width: 100%;
+  }
+
+  /* Scores détaillés */
+  .scores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .score-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+  }
+
+  .score-card-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .score-card-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .score-bar-bg {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  /* Texte explicatif */
+  .result-text-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .result-text-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--accent);
+  }
+
+  .result-text-block p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.75;
+    margin-bottom: 0.8rem;
+  }
+
+  .result-text-block p:last-child { margin-bottom: 0; }
+
+  .traits-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .trait-tag {
+    font-size: 0.77rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    border: 1px solid;
+  }
+
+  .disclaimer {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.4rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 1.5rem;
+  }
+
+  .btn-restart {
+    display: block;
+    margin: 2rem auto 0;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    transition: all 0.15s;
+  }
+
+  .btn-restart:hover { background: rgba(212,175,112,0.1); }
+
+  @media (max-width: 480px) {
+    .scale-buttons { gap: 0.3rem; }
+    .scale-btn { padding: 0.8rem 0.2rem; font-size: 0.78rem; }
+    .q-card { padding: 1.5rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ INTRO ═══ -->
+<div id="screen-intro">
+  <div class="intro-badge">Diagnostic politique scientifique</div>
+  <h1>Quel est votre<br>profil politique ?</h1>
+  <p class="intro-sub">30 questions pour cartographier vos positions sur trois axes fondamentaux, selon une méthodologie issue des sciences politiques.</p>
+
+  <div class="methodology-block">
+    <h3>Fondements scientifiques</h3>
+    <p>Ce test s'appuie sur le modèle triaxial développé dans les travaux de Jost et al. (2003, <em>Psychological Bulletin</em>) sur les bases psychologiques de l'idéologie, et sur les dimensions du <em>Political Compass</em> (Friesian, 2001). Les axes mesurés sont : <strong>autorité/liberté</strong> (axe vertical libertarien), <strong>collectivisme/individualisme</strong> (axe économique gauche-droite), et <strong>tradition/progressisme</strong> (axe socioculturel).</p>
+  </div>
+
+  <button class="btn-primary" onclick="startTest()">Commencer le test →</button>
+</div>
+
+<!-- ═══ QUESTION ═══ -->
+<div id="screen-question">
+  <div class="q-header">
+    <span class="q-counter" id="q-counter">1 / 30</span>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <span class="q-category-tag" id="q-cat-tag"></span>
+  </div>
+
+  <div class="q-card">
+    <p class="q-text" id="q-text">Question</p>
+    <div class="scale-labels">
+      <span>Pas du tout d'accord</span>
+      <span>Tout à fait d'accord</span>
+    </div>
+    <div class="scale-buttons" id="scale-buttons">
+      <!-- généré par JS -->
+    </div>
+  </div>
+
+  <div class="q-nav">
+    <button class="btn-secondary" id="btn-prev" onclick="prevQuestion()">← Précédent</button>
+    <button class="btn-primary" id="btn-next" onclick="nextQuestion()" style="opacity:0.4;pointer-events:none">Suivant →</button>
+  </div>
+</div>
+
+<!-- ═══ RÉSULTAT ═══ -->
+<div id="screen-result">
+  <div class="result-container">
+    <div class="result-title-block">
+      <span class="badge">Votre profil politique</span>
+      <h2 id="result-main-label">—</h2>
+      <div class="result-profile-name" id="result-sub-label"></div>
+    </div>
+
+    <div class="triangle-wrapper">
+      <svg id="triangle-svg" viewBox="0 0 520 480" xmlns="http://www.w3.org/2000/svg">
+        <!-- généré dynamiquement -->
+      </svg>
+    </div>
+
+    <div class="scores-grid" id="scores-grid">
+      <!-- généré dynamiquement -->
+    </div>
+
+    <div class="result-text-block">
+      <h3 id="result-heading">Votre profil en détail</h3>
+      <div id="result-description"></div>
+      <ul class="traits-list" id="result-traits"></ul>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Note méthodologique :</strong> Ce test est un outil de réflexion. Il ne prétend pas catégoriser définitivement vos convictions politiques. Les positions politiques sont complexes, multidimensionnelles et évoluent dans le temps. Les résultats reflètent vos réponses à 30 propositions seulement.
+    </div>
+
+    <button class="btn-restart" onclick="restart()">↺ Refaire le test</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// BANQUE DE QUESTIONS (30 questions, 3 axes)
+// Axe E = Économique (gauche / droite)
+//   score positif = droite, négatif = gauche
+// Axe S = Sociétal / autorité
+//   score positif = autoritaire, négatif = libertarien
+// Axe T = Traditionnel / culturel
+//   score positif = conservateur, négatif = progressiste
+// ═══════════════════════════════════════════════
+const questions = [
+  // ─── AXE ÉCONOMIQUE (E) ───
+  {
+    text: "L'État devrait contrôler les prix des biens de première nécessité pour protéger les plus démunis.",
+    axis: "E", reverse: true,
+    category: "Économie"
+  },
+  {
+    text: "Les entreprises privées gèrent mieux les services publics que l'État.",
+    axis: "E", reverse: false,
+    category: "Économie"
+  },
+  {
+    text: "Les inégalités de revenus sont inévitables et souvent le reflet du mérite individuel.",
+    axis: "E", reverse: false,
+    category: "Économie"
+  },
+  {
+    text: "Les grandes fortunes devraient être davantage taxées pour financer les services sociaux.",
+    axis: "E", reverse: true,
+    category: "Économie"
+  },
+  {
+    text: "La flexibilité du marché du travail est bénéfique pour l'économie dans son ensemble.",
+    axis: "E", reverse: false,
+    category: "Économie"
+  },
+  {
+    text: "Le droit de grève et les syndicats sont des piliers essentiels de la démocratie sociale.",
+    axis: "E", reverse: true,
+    category: "Économie"
+  },
+  {
+    text: "Une économie de marché libre produit plus d'innovation et de prospérité qu'un système planifié.",
+    axis: "E", reverse: false,
+    category: "Économie"
+  },
+  {
+    text: "La redistribution des richesses est une priorité morale pour une société juste.",
+    axis: "E", reverse: true,
+    category: "Économie"
+  },
+
+  // ─── AXE AUTORITÉ / LIBERTARIEN (S) ───
+  {
+    text: "Une autorité forte est nécessaire pour maintenir l'ordre dans la société.",
+    axis: "S", reverse: false,
+    category: "Autorité & Libertés"
+  },
+  {
+    text: "Les individus devraient avoir le droit de prendre des décisions qui n'affectent qu'eux-mêmes, sans interférence de l'État.",
+    axis: "S", reverse: true,
+    category: "Autorité & Libertés"
+  },
+  {
+    text: "La surveillance de masse par l'État est justifiée si elle améliore la sécurité nationale.",
+    axis: "S", reverse: false,
+    category: "Autorité & Libertés"
+  },
+  {
+    text: "La liberté d'expression doit être quasi-absolue, même pour les discours que l'on juge offensants.",
+    axis: "S", reverse: true,
+    category: "Autorité & Libertés"
+  },
+  {
+    text: "L'État devrait imposer certaines normes comportementales pour le bien commun.",
+    axis: "S", reverse: false,
+    category: "Autorité & Libertés"
+  },
+  {
+    text: "Les individus sont globalement mieux juges de ce qui est bon pour eux que les institutions publiques.",
+    axis: "S", reverse: true,
+    category: "Autorité & Libertés"
+  },
+  {
+    text: "Des peines sévères pour les criminels dissuadent efficacement la criminalité.",
+    axis: "S", reverse: false,
+    category: "Autorité & Libertés"
+  },
+  {
+    text: "Les monnaies numériques et décentralisées (crypto) devraient rester hors du contrôle des États.",
+    axis: "S", reverse: true,
+    category: "Autorité & Libertés"
+  },
+
+  // ─── AXE TRADITIONNEL / SOCIOCULTUREL (T) ───
+  {
+    text: "Le mariage est fondamentalement une institution entre un homme et une femme.",
+    axis: "T", reverse: false,
+    category: "Valeurs & Société"
+  },
+  {
+    text: "La religion a un rôle légitime à jouer dans l'espace public et politique.",
+    axis: "T", reverse: false,
+    category: "Valeurs & Société"
+  },
+  {
+    text: "Les valeurs traditionnelles et familiales sont des fondements stables pour la société.",
+    axis: "T", reverse: false,
+    category: "Valeurs & Société"
+  },
+  {
+    text: "L'immigration en masse représente un risque pour la cohésion culturelle nationale.",
+    axis: "T", reverse: false,
+    category: "Valeurs & Société"
+  },
+  {
+    text: "La laïcité stricte est le meilleur garant des libertés individuelles dans une société plurielle.",
+    axis: "T", reverse: true,
+    category: "Valeurs & Société"
+  },
+  {
+    text: "Les identités de genre non-binaires méritent d'être reconnues officiellement.",
+    axis: "T", reverse: true,
+    category: "Valeurs & Société"
+  },
+  {
+    text: "La préservation de la culture et des traditions nationales est une priorité politique légitime.",
+    axis: "T", reverse: false,
+    category: "Valeurs & Société"
+  },
+
+  // ─── QUESTIONS MIXTES / NUANCÉES ───
+  {
+    text: "Le libre-échange international bénéficie à l'économie nationale.",
+    axis: "E", reverse: false,
+    category: "Économie"
+  },
+  {
+    text: "L'entrepreneuriat et la prise de risque individuel méritent d'être récompensés par des gains élevés.",
+    axis: "E", reverse: false,
+    category: "Économie"
+  },
+  {
+    text: "Les contrôles aux frontières sont une nécessité souveraine, non une forme de racisme.",
+    axis: "T", reverse: false,
+    category: "Valeurs & Société"
+  },
+  {
+    text: "La méritocratie, si elle est appliquée équitablement, est un principe de justice sociale.",
+    axis: "E", reverse: false,
+    category: "Économie"
+  },
+  {
+    text: "L'État-providence crée une dépendance néfaste et devrait être réduit.",
+    axis: "E", reverse: false,
+    category: "Économie"
+  },
+  {
+    text: "La liberté de circulation des personnes entre pays devrait être totale.",
+    axis: "S", reverse: true,
+    category: "Autorité & Libertés"
+  },
+  {
+    text: "La désobéissance civile est parfois une forme légitime d'action politique.",
+    axis: "S", reverse: true,
+    category: "Autorité & Libertés"
+  }
+];
+
+const SCALE = [
+  { val: -3, label: "Totalement\nen désaccord" },
+  { val: -2, label: "En\ndésaccord" },
+  { val: -1, label: "Plutôt\nen désaccord" },
+  { val:  0, label: "Neutre /\nSans avis" },
+  { val:  1, label: "Plutôt\nd'accord" },
+  { val:  2, label: "D'accord" },
+  { val:  3, label: "Totalement\nd'accord" }
+];
+
+let currentQ = 0;
+let answers = new Array(questions.length).fill(null);
+
+function startTest() {
+  document.getElementById('screen-intro').style.display = 'none';
+  document.getElementById('screen-question').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('q-counter').textContent = `${currentQ + 1} / ${questions.length}`;
+  document.getElementById('q-cat-tag').textContent = q.category;
+  document.getElementById('progress-fill').style.width = `${(currentQ / questions.length) * 100}%`;
+
+  // Bouton précédent
+  document.getElementById('btn-prev').style.opacity = currentQ === 0 ? '0.3' : '1';
+  document.getElementById('btn-prev').style.pointerEvents = currentQ === 0 ? 'none' : 'auto';
+
+  // Bouton suivant
+  const hasAnswer = answers[currentQ] !== null;
+  const btnNext = document.getElementById('btn-next');
+  btnNext.style.opacity = hasAnswer ? '1' : '0.4';
+  btnNext.style.pointerEvents = hasAnswer ? 'auto' : 'none';
+  btnNext.textContent = currentQ === questions.length - 1 ? 'Voir mes résultats →' : 'Suivant →';
+
+  // Boutons de réponse
+  const container = document.getElementById('scale-buttons');
+  container.innerHTML = '';
+  SCALE.forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'scale-btn' + (answers[currentQ] === s.val ? ' selected' : '');
+    btn.innerHTML = `<span>${s.val > 0 ? '+' : ''}${s.val}</span><span class="scale-btn-label">${s.label}</span>`;
+    btn.addEventListener('click', () => selectAnswer(s.val));
+    container.appendChild(btn);
+  });
+}
+
+function selectAnswer(val) {
+  answers[currentQ] = val;
+  document.querySelectorAll('.scale-btn').forEach((btn, i) => {
+    btn.classList.toggle('selected', SCALE[i].val === val);
+  });
+  const btnNext = document.getElementById('btn-next');
+  btnNext.style.opacity = '1';
+  btnNext.style.pointerEvents = 'auto';
+}
+
+function nextQuestion() {
+  if (answers[currentQ] === null) return;
+  if (currentQ < questions.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) { currentQ--; renderQuestion(); }
+}
+
+// ═══════════════════════════════════════════════
+// CALCUL DES SCORES
+// ═══════════════════════════════════════════════
+function computeScores() {
+  let E = 0, S = 0, T = 0;
+  let countE = 0, countS = 0, countT = 0;
+  const maxPerQ = 3;
+
+  questions.forEach((q, i) => {
+    const raw = answers[i] ?? 0;
+    const val = q.reverse ? -raw : raw;
+    if (q.axis === 'E') { E += val; countE++; }
+    if (q.axis === 'S') { S += val; countS++; }
+    if (q.axis === 'T') { T += val; countT++; }
+  });
+
+  // Normaliser en % (0-100)
+  const norm = (v, n) => Math.round(((v / (n * maxPerQ)) * 50) + 50);
+
+  return {
+    E: norm(E, countE),   // >50 = droite, <50 = gauche
+    S: norm(S, countS),   // >50 = autoritaire, <50 = libertarien
+    T: norm(T, countT),   // >50 = traditionnel, <50 = progressiste
+    rawE: E, rawS: S, rawT: T,
+    countE, countS, countT
+  };
+}
+
+// ═══════════════════════════════════════════════
+// PROFILS
+// ═══════════════════════════════════════════════
+function classifyProfile(sc) {
+  const { E, S, T } = sc;
+
+  const isRight   = E >= 55;
+  const isLeft    = E <= 45;
+  const isAuth    = S >= 55;
+  const isLibert  = S <= 45;
+  const isTrad    = T >= 55;
+  const isProgr   = T <= 45;
+
+  // Autoritaire de droite conservateur → extrême droite
+  if (isRight && isAuth && isTrad) return {
+    label: "Droite autoritaire", sub: "Conservateur nationaliste",
+    color: "#c0602a",
+    description: [
+      "Votre profil combine des positions économiquement libérales ou conservatrices, un attachement fort à l'ordre et à l'autorité de l'État, ainsi qu'une valorisation marquée des traditions et de l'identité culturelle nationale.",
+      "Ce positionnement correspond à ce que la littérature académique désigne comme la droite nationaliste-conservatrice ou droite autoritaire. On y retrouve des partis comme le RN en France, la Lega en Italie ou le PiS en Pologne. Les travaux de Cas Mudde (2007) l'analysent dans le cadre du populisme de droite radical.",
+      "Parmi vos valeurs dominantes : souveraineté nationale, sécurité, préservation des traditions et méfiance vis-à-vis des changements culturels rapides."
+    ],
+    traits: ["Souveraineté nationale", "Ordre public", "Identité culturelle", "Traditions", "Contrôle de l'immigration", "Foi / famille"]
+  };
+
+  // Droite libérale classique
+  if (isRight && !isAuth && !isLibert && !isTrad && !isProgr) return {
+    label: "Droite libérale", sub: "Centre-droit modéré",
+    color: "#c47a3a",
+    description: [
+      "Votre profil penche vers l'économie de marché, le mérite individuel et une intervention réduite de l'État, sans pour autant adopter des positions très autoritaires ou très traditionalistes.",
+      "Ce positionnement est celui de la droite libérale classique, telle que décrite par Milton Friedman ou Friedrich Hayek. En France, il correspond à une partie de LR et du centre-droit. Sur le plan sociétal, vous restez modéré ou pragmatique.",
+      "Vos valeurs clés : liberté économique, efficacité, responsabilité individuelle et défense des institutions."
+    ],
+    traits: ["Marché libre", "Mérite", "Soutien aux entreprises", "Responsabilité", "Pragmatisme", "Institutions stables"]
+  };
+
+  // Droite conservatrice sociale mais moins autoritaire
+  if (isRight && !isAuth && isTrad) return {
+    label: "Droite conservatrice", sub: "Liberal-conservateur",
+    color: "#b87020",
+    description: [
+      "Vous combinez des positions libérales sur le plan économique avec un attachement aux valeurs traditionnelles et culturelles, sans pour autant revendiquer un État fort.",
+      "Ce profil correspond à la droite conservatrice classique, proche du modèle anglo-saxon (conservatisme américain ou britannique). Edmund Burke est souvent cité comme père intellectuel de ce courant.",
+      "Ce positionnement valorise : la famille, la continuité culturelle, l'entreprise et une certaine méfiance envers un État trop interventionniste."
+    ],
+    traits: ["Valeurs familiales", "Continuité culturelle", "Liberté économique", "Foi", "Tradition"]
+  };
+
+  // Gauche autoritaire
+  if (isLeft && isAuth && !isProgr) return {
+    label: "Gauche autoritaire", sub: "Socialiste étatiste",
+    color: "#4a7c9e",
+    description: [
+      "Votre profil combine un attachement à l'égalité économique et au rôle redistributeur de l'État avec une vision plus dirigiste de l'organisation sociale.",
+      "Ce positionnement correspond à une gauche interventionniste voire étatiste, qui fait confiance aux institutions publiques pour organiser la société. Il peut recouvrir des tendances social-démocrates fortement régulatrices ou, à l'extrême, des courants marxistes-léninistes.",
+      "Vos valeurs dominantes : égalité, solidarité collective, régulation économique forte et institutions publiques robustes."
+    ],
+    traits: ["Solidarité", "Égalité", "État fort", "Services publics", "Régulation", "Syndicats"]
+  };
+
+  // Gauche libertaire / progressiste
+  if (isLeft && isLibert) return {
+    label: "Gauche libertaire", sub: "Progressiste sociétal",
+    color: "#3a7a9e",
+    description: [
+      "Votre profil associe des positions favorables à la redistribution économique et à l'égalité sociale avec une défense forte des libertés individuelles et des droits civiques.",
+      "Ce positionnement est celui de la gauche libertaire ou gauche culturelle, bien représentée dans les mouvements écologistes, féministes et antiautoritaires. Les travaux de Noam Chomsky ou de Murray Bookchin en sont des expressions académiques connues.",
+      "Vos valeurs : droits individuels, égalité sociale, anti-autoritarisme, pluralisme culturel et justice redistributive."
+    ],
+    traits: ["Droits civiques", "Égalité sociale", "Anti-autoritarisme", "Pluralisme", "Liberté d'expression", "Justice sociale"]
+  };
+
+  // Libertarien classique
+  if (isLibert && !isLeft && !isRight) return {
+    label: "Libertarien", sub: "Liberté avant tout",
+    color: "#3a9e6e",
+    description: [
+      "Votre profil se distingue par une priorité accordée aux libertés individuelles, tant sur le plan économique que personnel. Vous êtes méfiant envers toute forme de coercition étatique.",
+      "Le libertarianisme est un courant philosophico-politique bien documenté, théorisé notamment par Robert Nozick (Anarchy, State, and Utopia, 1974) et Murray Rothbard. Il valorise la souveraineté individuelle, les droits de propriété et une intervention minimale de l'État.",
+      "Parmi vos marqueurs typiques : liberté d'expression maximale, scepticisme envers la surveillance, intérêt pour les technologies décentralisées et autonomie personnelle."
+    ],
+    traits: ["Liberté individuelle", "Moins d'État", "Crypto / décentralisation", "Libre marché", "Liberté de circulation", "Autonomie"]
+  };
+
+  // Libertarien de droite
+  if (isRight && isLibert) return {
+    label: "Libertarien de droite", sub: "Liberal classique / Minarchiste",
+    color: "#5aba8a",
+    description: [
+      "Vous combinez un fort attachement aux libertés individuelles avec des positions favorables à l'économie de marché et à la réduction de l'État. Vous défendez à la fois la liberté économique et les libertés civiles.",
+      "Ce profil correspond au libertarianisme de droite ou au libéralisme classique (au sens de Hayek ou Friedman). Il est représenté par exemple par les mouvements Tea Party aux USA ou certains courants de la droite libérale européenne.",
+      "Vos priorités : dérégulation, responsabilité individuelle, liberté d'expression totale et scepticisme envers les institutions."
+    ],
+    traits: ["Liberté économique", "Liberté civile", "Anti-régulation", "Responsabilité", "Marché libre", "Autonomie"]
+  };
+
+  // Centriste
+  if (Math.abs(E - 50) < 12 && Math.abs(S - 50) < 12 && Math.abs(T - 50) < 12) return {
+    label: "Centriste", sub: "Pragmatique modéré",
+    color: "#8e7cb5",
+    description: [
+      "Votre profil est celui d'un centriste pragmatique, sans positionnement tranché sur les grands axes de l'idéologie politique. Vous adoptez des positions nuancées et contextuelles.",
+      "Le centrisme est souvent décrit non comme une absence d'opinion, mais comme un positionnement délibéré privilégiant le compromis et le pragmatisme (Anthony Giddens, La Troisième Voie, 1998). En France, il est associé à des mouvements comme En Marche / Renaissance.",
+      "Votre approche valorise : la modération, l'adaptabilité, le dialogue et la recherche de solutions concrètes."
+    ],
+    traits: ["Modération", "Pragmatisme", "Dialogue", "Compromis", "Réformisme", "Équilibre"]
+  };
+
+  // Gauche modérée
+  if (isLeft && !isAuth && !isLibert) return {
+    label: "Gauche modérée", sub: "Social-démocrate",
+    color: "#5a9ec4",
+    description: [
+      "Votre profil correspond à une gauche modérée ou social-démocrate : attachement à la justice sociale et à la redistribution, mais sans positions autoritaires extrêmes ni libertariennes radicales.",
+      "La social-démocratie est le courant dominant de la gauche réformiste en Europe (SPD en Allemagne, PS en France). Elle concilie économie de marché régulée, protection sociale forte et démocratie libérale.",
+      "Vos valeurs : égalité des chances, services publics, protection sociale, régulation économique et droits sociaux."
+    ],
+    traits: ["Justice sociale", "Protection sociale", "Droits du travail", "Égalité des chances", "Services publics", "Régulation"]
+  };
+
+  // Fallback
+  return {
+    label: "Profil mixte", sub: "Positions transversales",
+    color: "#a0a0c0",
+    description: [
+      "Votre profil présente des positions transversales qui ne s'inscrivent pas clairement dans un bloc idéologique traditionnel.",
+      "Cela peut refléter des convictions sincèrement plurielles, une indépendance d'esprit, ou un processus de positionnement encore en construction.",
+      "Les travaux de Norberto Bobbio (Droite et Gauche, 1994) soulignent que le clivage gauche-droite reste pertinent mais ne capture pas toute la complexité des positions individuelles."
+    ],
+    traits: ["Indépendance", "Transversalité", "Pragmatisme", "Nuance", "Analyse au cas par cas"]
+  };
+}
+
+// ═══════════════════════════════════════════════
+// DESSIN DU TRIANGLE SVG
+// ═══════════════════════════════════════════════
+function drawTriangle(sc, profile) {
+  const svg = document.getElementById('triangle-svg');
+  const W = 520, H = 480;
+
+  // Sommets du grand triangle (A=haut-gauche, B=haut-droit, C=bas)
+  const A = { x: 20, y: 30 };   // GAUCHE
+  const B = { x: 500, y: 30 };  // DROITE
+  const C = { x: 260, y: 460 }; // LIBERTARIEN
+
+  // Centre = CENTRISTE
+  const cx = (A.x + B.x + C.x) / 3;
+  const cy = (A.y + B.y + C.y) / 3;
+
+  // Coordonnées barycentriques → pixel
+  // a = poids GAUCHE (1 - E/100), b = poids DROITE (E/100), c = poids LIBERTARIEN (1 - S/100)
+  const wLeft   = (1 - sc.E / 100) * (sc.S <= 50 ? 1.4 : 0.8);
+  const wRight  = (sc.E / 100)     * (sc.S <= 50 ? 1.4 : 0.8);
+  const wLibert = (1 - sc.S / 100) * 1.5;
+  const wTot = wLeft + wRight + wLibert;
+
+  let px = (wLeft * A.x + wRight * B.x + wLibert * C.x) / wTot;
+  let py = (wLeft * A.y + wRight * B.y + wLibert * C.y) / wTot;
+  // Clamper dans le triangle (approximatif)
+  px = Math.max(A.x + 20, Math.min(B.x - 20, px));
+  py = Math.max(A.y + 20, Math.min(C.y - 20, py));
+
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="gLeft" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#4a7c9e" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#4a7c9e" stop-opacity="0.05"/>
+      </linearGradient>
+      <linearGradient id="gRight" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#c47a3a" stop-opacity="0.05"/>
+        <stop offset="100%" stop-color="#c47a3a" stop-opacity="0.35"/>
+      </linearGradient>
+      <radialGradient id="gLibert" cx="50%" cy="80%" r="60%">
+        <stop offset="0%" stop-color="#3a9e6e" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#3a9e6e" stop-opacity="0.03"/>
+      </radialGradient>
+      <filter id="glow">
+        <feGaussianBlur stdDeviation="4" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <!-- Remplissage fond zones -->
+    <polygon points="${A.x},${A.y} ${cx},${cy} ${C.x},${C.y}" fill="url(#gLeft)" />
+    <polygon points="${B.x},${B.y} ${cx},${cy} ${C.x},${C.y}" fill="url(#gRight)" />
+    <polygon points="${A.x},${A.y} ${B.x},${B.y} ${cx},${cy}" fill="rgba(140,124,181,0.18)" />
+    <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="url(#gLibert)" />
+
+    <!-- Grand triangle -->
+    <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}"
+      fill="none" stroke="#3a3a52" stroke-width="2"/>
+
+    <!-- Lignes de division (centre) -->
+    <line x1="${A.x}" y1="${A.y}" x2="${cx}" y2="${cy}" stroke="#3a3a52" stroke-width="1" stroke-dasharray="5,4"/>
+    <line x1="${B.x}" y1="${B.y}" x2="${cx}" y2="${cy}" stroke="#3a3a52" stroke-width="1" stroke-dasharray="5,4"/>
+    <line x1="${C.x}" y1="${C.y}" x2="${cx}" y2="${cy}" stroke="#3a3a52" stroke-width="1" stroke-dasharray="5,4"/>
+
+    <!-- Labels zones -->
+    <text x="${A.x + 28}" y="${A.y + 40}" fill="#4a7c9e" font-family="Inter,sans-serif" font-size="13" font-weight="700" opacity="0.9">GAUCHE</text>
+    <text x="${B.x - 105}" y="${B.y + 40}" fill="#c47a3a" font-family="Inter,sans-serif" font-size="13" font-weight="700" opacity="0.9">DROITE</text>
+    <text x="${cx - 45}" y="${cy - 12}" fill="#8e7cb5" font-family="Inter,sans-serif" font-size="11" font-weight="600" opacity="0.85">CENTRISTE</text>
+    <text x="${C.x - 52}" y="${C.y - 22}" fill="#3a9e6e" font-family="Inter,sans-serif" font-size="13" font-weight="700" opacity="0.9">LIBERTARIEN</text>
+
+    <!-- Point utilisateur – halo -->
+    <circle cx="${px}" cy="${py}" r="22" fill="${profile.color}" opacity="0.15" filter="url(#glow)"/>
+    <circle cx="${px}" cy="${py}" r="14" fill="${profile.color}" opacity="0.3"/>
+    <circle cx="${px}" cy="${py}" r="8" fill="${profile.color}" opacity="0.9" filter="url(#glow)"/>
+    <circle cx="${px}" cy="${py}" r="4" fill="#fff" opacity="0.95"/>
+
+    <!-- Label point -->
+    <text x="${px}" y="${py - 28}" text-anchor="middle" fill="${profile.color}"
+      font-family="Playfair Display,serif" font-size="12" font-weight="700" opacity="0.95">${profile.sub}</text>
+  `;
+}
+
+// ═══════════════════════════════════════════════
+// AFFICHAGE RÉSULTAT
+// ═══════════════════════════════════════════════
+function showResult() {
+  document.getElementById('screen-question').style.display = 'none';
+  document.getElementById('screen-result').style.display = 'block';
+
+  const sc = computeScores();
+  const profile = classifyProfile(sc);
+
+  // Titre
+  document.getElementById('result-main-label').textContent = profile.label;
+  document.getElementById('result-main-label').style.color = profile.color;
+  document.getElementById('result-sub-label').textContent = profile.sub;
+  document.getElementById('result-sub-label').style.color = profile.color + 'cc';
+
+  // Triangle
+  setTimeout(() => drawTriangle(sc, profile), 100);
+
+  // Scores cards
+  const grid = document.getElementById('scores-grid');
+  grid.innerHTML = '';
+  const axes = [
+    { key: 'E', label: 'Axe économique', left: 'Gauche', right: 'Droite', val: sc.E, color: sc.E >= 50 ? '#c47a3a' : '#4a7c9e' },
+    { key: 'S', label: 'Axe autorité', left: 'Libertarien', right: 'Autoritaire', val: sc.S, color: sc.S >= 50 ? '#9e4a4a' : '#3a9e6e' },
+    { key: 'T', label: 'Axe culturel', left: 'Progressiste', right: 'Conservateur', val: sc.T, color: sc.T >= 50 ? '#b87020' : '#5a7ab0' }
+  ];
+
+  axes.forEach(a => {
+    const side = a.val >= 50 ? a.right : a.left;
+    const pct  = a.val >= 50 ? a.val : (100 - a.val);
+    const card = document.createElement('div');
+    card.className = 'score-card';
+    card.innerHTML = `
+      <div class="score-card-label">${a.label}</div>
+      <div class="score-card-value" style="color:${a.color}">${side}</div>
+      <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.6rem">${pct}% vers ${side}</div>
+      <div class="score-bar-bg">
+        <div class="score-bar-fill" style="width:0%;background:${a.color}" data-target="${pct}"></div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  // Animer les barres
+  setTimeout(() => {
+    document.querySelectorAll('.score-bar-fill').forEach(bar => {
+      bar.style.width = bar.dataset.target + '%';
+    });
+  }, 300);
+
+  // Texte
+  document.getElementById('result-heading').textContent = '🔍 Votre profil en détail';
+  const descBlock = document.getElementById('result-description');
+  descBlock.innerHTML = profile.description.map(p => `<p>${p}</p>`).join('');
+
+  const traitsList = document.getElementById('result-traits');
+  traitsList.innerHTML = profile.traits.map(t =>
+    `<li class="trait-tag" style="border-color:${profile.color}44;color:${profile.color};background:${profile.color}12">${t}</li>`
+  ).join('');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restart() {
+  currentQ = 0;
+  answers = new Array(questions.length).fill(null);
+  document.getElementById('screen-result').style.display = 'none';
+  document.getElementById('screen-intro').style.display = 'flex';
+}
+</script>
+</body>
+</html>
